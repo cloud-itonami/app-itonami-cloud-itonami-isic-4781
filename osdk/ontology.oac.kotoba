@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4781
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.stallmarketretail4781.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4781")
+  (:iri-base "https://itonami.cloud/ns/stall-market-retail-4781#")
+
+  (class :stall-market-retail-4781/StallVendor
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-retail-4781/DomainGovernedArtifact])
+    (:primary-key :stall-market-retail-4781/entityId)
+    (:required [:stall-market-retail-4781/entityId :stall-market-retail-4781/vendorName :stall-market-retail-4781/registrationId :stall-market-retail-4781/foodSafetyPermitId :stall-market-retail-4781/permitVerified :stall-market-retail-4781/registrationDate :stall-market-retail-4781/activeStalls])
+    (:invariant "A StallVendor must have a valid registrationId and a verified foodSafetyPermitId before any stall operation can be proposed.")
+    (:meaning "Identity verification for stall vendors"))
+
+  (class :stall-market-retail-4781/MarketStall
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-retail-4781/DomainGovernedArtifact])
+    (:primary-key :stall-market-retail-4781/entityId)
+    (:required [:stall-market-retail-4781/entityId :stall-market-retail-4781/stallId :stall-market-retail-4781/marketName :stall-market-retail-4781/stallType :stall-market-retail-4781/operatingHours :stall-market-retail-4781/lastInspection :stall-market-retail-4781/complianceStatus])
+    (:invariant "Only log-sales-record, schedule-stall-operation, coordinate-supply-order, and flag-compliance-concern are permitted as :effect :propose acti")
+    (:meaning "Closed allowlist of permitted proposal actions"))
+
+  (class :stall-market-retail-4781/SalesRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-retail-4781/DomainGovernedArtifact])
+    (:primary-key :stall-market-retail-4781/entityId)
+    (:required [:stall-market-retail-4781/entityId :stall-market-retail-4781/transactionId :stall-market-retail-4781/productCategory :stall-market-retail-4781/saleAmount :stall-market-retail-4781/ageVerified :stall-market-retail-4781/saleTimestamp :stall-market-retail-4781/governorDecision])
+    (:invariant "Three permanent checks must pass: stall verification, effect-is-propose, and scope exclusion. No check may be overridden.")
+    (:meaning "Un-overridable Governor validation gate"))
+
+  (class :stall-market-retail-4781/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-retail-4781/DomainGovernedArtifact])
+    (:primary-key :stall-market-retail-4781/entityId)
+    (:required [:stall-market-retail-4781/entityId :stall-market-retail-4781/orderId :stall-market-retail-4781/supplierName :stall-market-retail-4781/orderQuantity :stall-market-retail-4781/estimatedDelivery :stall-market-retail-4781/orderStatus :stall-market-retail-4781/totalCost])
+    (:invariant "Any SalesRecord with productCategory tobacco must have ageVerified true; finalizing an age-verification override is scope-excluded.")
+    (:meaning "Tobacco age-verification integrity control"))
+
+  (class :stall-market-retail-4781/ComplianceConcern
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-retail-4781/DomainGovernedArtifact])
+    (:primary-key :stall-market-retail-4781/entityId)
+    (:required [:stall-market-retail-4781/entityId :stall-market-retail-4781/concernId :stall-market-retail-4781/concernType :stall-market-retail-4781/severity :stall-market-retail-4781/reportedAt :stall-market-retail-4781/resolved :stall-market-retail-4781/escalatedToAuthority])
+    (:invariant "Every proposal must traverse propose → advise → govern → decide → commit|hold|escalate; no shortcut path is permitted.")
+    (:meaning "Structured proposal-to-decision governance pipeline"))
+
+  (class :stall-market-retail-4781/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:stall-market-retail-4781/DomainGovernedArtifact])
+    (:primary-key :stall-market-retail-4781/entityId)
+    (:required [:stall-market-retail-4781/entityId :stall-market-retail-4781/decisionId :stall-market-retail-4781/proposalId :stall-market-retail-4781/decisionOutcome :stall-market-retail-4781/governorChecksPassed :stall-market-retail-4781/governorChecksFailed :stall-market-retail-4781/decidedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A structured decision record produced by the Market Stall Retail Governor after evaluating a proposal through the advise-govern-decide pipeline."))
+
+  (relation :stall-market-retail-4781/vendorOperatesStall
+    (:from :stall-market-retail-4781/StallVendor)
+    (:to :stall-market-retail-4781/MarketStall)
+    (:foreign-key :stall-market-retail-4781/entityId))
+
+  (relation :stall-market-retail-4781/stallRecordsSale
+    (:from :stall-market-retail-4781/MarketStall)
+    (:to :stall-market-retail-4781/SalesRecord)
+    (:foreign-key :stall-market-retail-4781/entityId))
+
+  (relation :stall-market-retail-4781/vendorPlacesOrder
+    (:from :stall-market-retail-4781/StallVendor)
+    (:to :stall-market-retail-4781/SupplyOrder)
+    (:foreign-key :stall-market-retail-4781/entityId))
+
+  (relation :stall-market-retail-4781/stallHasConcern
+    (:from :stall-market-retail-4781/MarketStall)
+    (:to :stall-market-retail-4781/ComplianceConcern)
+    (:foreign-key :stall-market-retail-4781/entityId))
+
+  (relation :stall-market-retail-4781/decisionGovernsSale
+    (:from :stall-market-retail-4781/GovernorDecision)
+    (:to :stall-market-retail-4781/SalesRecord)
+    (:foreign-key :stall-market-retail-4781/entityId))
+
+  (action :stall-market-retail-4781/log-sales-record
+    (:target :stall-market-retail-4781/SalesRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new sales transaction record at a market stall for Governor review."))
+
+  (action :stall-market-retail-4781/schedule-stall-operation
+    (:target :stall-market-retail-4781/MarketStall)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose scheduling or updating operating hours for a market stall."))
+
+  (action :stall-market-retail-4781/coordinate-supply-order
+    (:target :stall-market-retail-4781/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose a new supply order for food, beverage, or tobacco inventory."))
+
+  (action :stall-market-retail-4781/flag-compliance-concern
+    (:target :stall-market-retail-4781/ComplianceConcern)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Propose raising a compliance concern related to food safety, age verification, or permit validity."))
+
+  (action :stall-market-retail-4781/render-governor-decision
+    (:target :stall-market-retail-4781/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce a structured Governor decision record after evaluating a proposal through the advise-govern-decide pipeline."))
+
+)
