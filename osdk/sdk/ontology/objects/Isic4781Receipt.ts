@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketStall } from './MarketStall.js';
-import type { SupplyOrder } from './SupplyOrder.js';
+import type { Isic4781SchemeEntry } from './Isic4781SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StallVendor {
+export namespace Isic4781Receipt {
   export type PropertyKeys =
-    | 'activeStalls'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
-    | 'foodSafetyPermitId'
     | 'governanceStatus'
-    | 'permitVerified'
-    | 'registrationDate'
-    | 'registrationId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'vendorName';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly operatedStalls: MarketStall.ObjectSet;
-    readonly placedOrders: SupplyOrder.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4781SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActiveStalls'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activeStalls: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -59,21 +58,9 @@ export namespace StallVendor {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FoodSafetyPermitId'
-     */
-    readonly foodSafetyPermitId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,21 +70,39 @@ export namespace StallVendor {
     /**
      *   property status: active
      *
-     *   display name: 'PermitVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly permitVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'ReceiptId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -113,41 +118,41 @@ export namespace StallVendor {
     /**
      *   property status: active
      *
-     *   display name: 'VendorName'
+     *   display name: 'VerifiedAt'
      */
-    readonly vendorName: $PropType['string'] | undefined;
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StallVendor, StallVendor.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4781Receipt, Isic4781Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StallVendor.Props = keyof StallVendor.Props,
-  > = $Osdk.Instance<StallVendor, OPTIONS, K>;
+    K extends keyof Isic4781Receipt.Props = keyof Isic4781Receipt.Props,
+  > = $Osdk.Instance<Isic4781Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StallVendor.Props = keyof StallVendor.Props,
+    K extends keyof Isic4781Receipt.Props = keyof Isic4781Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StallVendor extends $ObjectTypeDefinition {
+export interface Isic4781Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StallVendor';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4781Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StallVendor.ObjectSet;
-    props: StallVendor.Props;
-    linksType: StallVendor.Links;
-    strictProps: StallVendor.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'StallVendor';
-    description: 'A registered vendor operating a mobile or temporary market stall selling food, beverages, or tobacco products.';
-    displayName: 'Stall Vendor';
+    objectSet: Isic4781Receipt.ObjectSet;
+    props: Isic4781Receipt.Props;
+    linksType: Isic4781Receipt.Links;
+    strictProps: Isic4781Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4781Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4781.';
+    displayName: 'ISIC-4781 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface StallVendor extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      operatedStalls: $ObjectMetadata.Link<MarketStall, true>;
-      placedOrders: $ObjectMetadata.Link<SupplyOrder, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4781SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActiveStalls'
+       *   display name: 'CanonicalTargetId'
        */
-      activeStalls: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -189,21 +193,9 @@ export interface StallVendor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FoodSafetyPermitId'
-       */
-      foodSafetyPermitId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,21 +205,39 @@ export interface StallVendor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PermitVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      permitVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'ReceiptId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,25 +253,25 @@ export interface StallVendor extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'VendorName'
+       *   display name: 'VerifiedAt'
        */
-      vendorName: $PropertyDef<'string', 'nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StallVendor';
+    rid: 'ri.Isic4781Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StallVendor = {
+export const Isic4781Receipt = {
   type: 'object',
-  apiName: 'StallVendor',
+  apiName: 'Isic4781Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StallVendor',
+    rid: 'ri.Isic4781Receipt',
   },
-} satisfies StallVendor & { internalDoNotUseMetadata: { rid: string } } as StallVendor;
+} satisfies Isic4781Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4781Receipt;
